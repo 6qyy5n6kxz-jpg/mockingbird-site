@@ -4316,6 +4316,10 @@ button.calendar-day { font: inherit; cursor: pointer; width: 100%; padding: 0; }
 .events-jump-link:hover, .events-jump-link:focus-visible { border-color: var(--green, currentColor); }
 .events-month-heading { grid-column: 1 / -1; margin: 18px 0 2px; font-size: 1.35rem; scroll-margin-top: 90px; }
 .events-month-heading:focus { outline: none; }
+#events-list .is-later { display: none; }
+#events-list article { scroll-margin-top: 100px; }
+#events-list article:focus { outline: none; }
+.events-more-wrap { grid-column: 1 / -1; display: grid; justify-items: center; gap: 4px; margin-top: 12px; }
 
 /* Images with width/height attributes keep their shape when scaled down (zero specificity, so layout rules still win). */
 :where(img[width][height]) { height: auto; }
