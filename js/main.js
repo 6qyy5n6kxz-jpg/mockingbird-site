@@ -2902,53 +2902,32 @@ const paymentEnabled =
     enableFadeIn();
   }
 
-  function createSignupCheckbox(name, label) {
-    return `
-      <label class="check-row">
-        <input type="checkbox" name="interests" value="${name}">
-        <span>${label}</span>
-      </label>
-    `;
-  }
-
+  // Goes straight to The Mockingbird email list in the Frank Creations Command Center. Nothing to copy over.
   function renderEmailSignup(containerId, config = {}) {
     const container = document.getElementById(containerId);
     if (!container) return;
-    const action = config.action || 'https://formspree.io/f/xbddjoek';
     const title = config.title || 'Join Event Updates';
-    const description = config.description || 'Get event updates, auction reminders, sponsor announcements, and donation reminders.';
+    const description = config.description || 'Get a heads-up about live music, trivia, wine dinners and special events.';
     container.innerHTML = `
-      <form class="fade-in signup-form" action="${action}" method="POST" data-formspree data-success-message="${config.success_message || 'Thanks! Check your email and tap the link to confirm event updates.'}" data-error-message="${config.error_message || 'Something went wrong. Please try again.'}">
+      <form class="fade-in signup-form">
         <p class="kicker">Join Event Updates</p>
         <h2>${title}</h2>
         <p class="note">${description}</p>
         <label for="${containerId}-first-name">First name</label>
-        <input id="${containerId}-first-name" name="first_name" autocomplete="given-name" required>
+        <input id="${containerId}-first-name" name="first_name" autocomplete="given-name" maxlength="80">
         <label for="${containerId}-email">Email</label>
-        <input id="${containerId}-email" name="email" type="email" autocomplete="email" required>
-        <input type="hidden" name="source" value="${config.source || 'mockingbird_jam_updates'}">
-        <div class="signup-interests">
-          <span class="signup-interests-label">I’m interested in:</span>
-          ${createSignupCheckbox('event-updates', 'Event updates')}
-          ${createSignupCheckbox('auction', 'Auction')}
-          ${createSignupCheckbox('volunteering', 'Volunteering')}
-          ${createSignupCheckbox('sponsorship', 'Sponsorship')}
-          ${createSignupCheckbox('als-donations', 'ALS donations')}
-        </div>
+        <input id="${containerId}-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Join event updates</button>
         </div>
-        <p class="form-status" role="status" aria-live="polite" aria-atomic="true" style="display:none;"></p>
+        <p class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" style="display:none;"></p>
       </form>
     `;
-    const signupForm = container.querySelector('form');
-    initFormspreeForm(signupForm);
-    addToMockingbirdNewsletter(signupForm);
+    initNewsletterForm(container.querySelector('form'));
     enableFadeIn();
   }
 
-  // Also add the person to The Mockingbird email list in the Frank Creations Command Center
-  // (Formspree still delivers the interests). They get an email to confirm first.
   function loadFrankNewsletter() {
     if (document.querySelector('script[data-frank-newsletter]')) return;
     const script = document.createElement('script');
@@ -2974,17 +2953,43 @@ const paymentEnabled =
     loadFrankNewsletter();
   }
 
-  function addToMockingbirdNewsletter(form) {
-    if (!form) return;
+  function initNewsletterForm(form) {
     loadFrankNewsletter();
-    form.addEventListener('submit', () => {
-      const email = form.querySelector('[name="email"]')?.value.trim();
-      if (!email || !window.FrankNewsletter || !form.checkValidity()) return;
-      window.FrankNewsletter.subscribe({
-        list: 'the-mockingbird',
-        email,
-        first_name: form.querySelector('[name="first_name"]')?.value.trim() || ''
-      }).catch(() => {});
+    const button = form.querySelector('button[type="submit"]');
+    const label = button.textContent;
+    const status = form.querySelector('.form-status');
+    const setStatus = (type, message) => {
+      status.textContent = message;
+      status.classList.toggle('is-success', type === 'success');
+      status.classList.toggle('is-error', type === 'error');
+      status.style.display = message ? 'block' : 'none';
+      if (message) status.focus();
+    };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled || !form.reportValidity()) return;
+      if (!window.FrankNewsletter) {
+        setStatus('error', 'Signup is still loading. Please try again in a moment.');
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Signing you up…';
+      setStatus('', '');
+      try {
+        const result = await window.FrankNewsletter.subscribe({
+          list: 'the-mockingbird',
+          email: form.elements.email.value.trim(),
+          first_name: form.elements.first_name.value.trim(),
+          _gotcha: form.elements._gotcha.value
+        });
+        form.reset();
+        setStatus('success', result.message || "You're signed up. Thanks!");
+      } catch (error) {
+        setStatus('error', error.message || 'Signup is unavailable right now. Please try again later.');
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
     });
   }
 

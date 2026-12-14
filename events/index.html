@@ -148,7 +148,7 @@
 
   <button class="back-to-top" aria-label="Back to top">↑</button>
 
-  <script src="../js/main.js?v=4"></script>
+  <script src="../js/main.js?v=5"></script>
   <!-- Public reader is loaded before the event initialization below. -->
   <script src="../js/public-events.js?v=3"></script>
   <script>
@@ -182,8 +182,6 @@
       }
       Mockingbird.renderEmailSignup('event-updates-signup', {
         ...(auction.event?.signup || {}),
-        action: auction.event?.signup_form_action,
-        source: 'events_page_updates',
         ...(jamOver ? { title: 'Never miss a night at The Mockingbird', description: 'Get a heads-up about live music, trivia, wine dinners and special events.' } : {})
       });
     })();

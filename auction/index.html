@@ -76,7 +76,7 @@
 
   <button class="back-to-top" aria-label="Back to top">↑</button>
 
-  <script src="../js/main.js?v=4"></script>
+  <script src="../js/main.js?v=5"></script>
   <script>
     (async function() {
       const cacheBuster = Date.now();
@@ -100,8 +100,6 @@
       Mockingbird.renderSponsors(sponsors, 'auction-sponsors');
       Mockingbird.renderEmailSignup('event-updates-signup', {
         ...(auction.event?.signup || {}),
-        action: auction.event?.signup_form_action,
-        source: 'auction_page_updates'
       });
     })();
   </script>

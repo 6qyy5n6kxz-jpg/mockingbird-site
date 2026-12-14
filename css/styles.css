@@ -1675,16 +1675,6 @@ textarea {
   max-width: 680px;
 }
 
-.signup-interests {
-  display: grid;
-  gap: 4px;
-  margin-top: 10px;
-}
-
-.signup-interests-label {
-  font-weight: 600;
-}
-
 .schedule-list {
   display: grid;
   gap: 12px;
