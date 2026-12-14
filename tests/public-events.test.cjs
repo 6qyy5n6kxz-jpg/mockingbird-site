@@ -172,3 +172,27 @@ test('long lists get month headings and jump links; events become Google event l
  api.render({events:data.events.slice(0,3)},short,false);
  assert.equal(short.children.every(c=>c.tagName==='article'),true);
 });
+
+test('a full year shows 8 events at a time; month links and direct links open the list far enough',()=>{
+ const now=Date.parse('2026-12-14T17:00:00Z'),day=86400000;
+ const api=moduleApi(),events=[];
+ for(let i=0;i<30;i++)events.push(event({id:'y'+i,title:'Night '+i,event_type:i%3?'trivia':'game_night',pinned:i%3===0,
+  starts_at:new Date(now+(3+i*12.3)*day).toISOString(),ends_at:new Date(now+(3+i*12.3)*day+7200000).toISOString()}));
+ const data=api.normalizeFeed({...feed(events),generated_at:new Date(now).toISOString()},now);
+ assert.deepEqual(plain(data.events.filter(e=>e.pinned).map(e=>e.id)),['y0'],'only the next pinned night of a kind leads');
+ const container=new Element('div');api.render(data,container,false);
+ const cards=container.children.filter(c=>c.tagName==='article'),visible=()=>cards.filter(c=>!c.className.includes('is-later')).length;
+ const more=container.children.at(-1),[count,button]=more.children;
+ assert.equal(cards.length,30,'every event is on the page');assert.equal(visible(),8);assert.equal(count.textContent,'Showing 8 of 30 events');
+ assert.ok(container.children.filter(c=>c.tagName==='h2').some(h=>h.className.includes('is-later')));
+ button.listeners.click();assert.equal(visible(),16);assert.equal(cards[8].focused,true);
+ const links=container.children[0].children.slice(1);
+ assert.deepEqual([links[0].textContent,links[1].textContent,links.at(-1).textContent],['December 2026','January','December 2027']);
+ links.at(-1).listeners.click();assert.equal(visible(),30);assert.match(button.className,/is-later/);assert.equal(count.textContent,'Showing all 30 events');
+});
+test('eight or fewer events show with no button',()=>{
+ const api=moduleApi(),now=Date.now(),events=[];
+ for(let i=0;i<8;i++)events.push(event({id:'s'+i,starts_at:new Date(now+(i+1)*86400000).toISOString(),ends_at:new Date(now+(i+1)*86400000+3600000).toISOString()}));
+ const container=new Element('div');api.render(api.normalizeFeed(feed(events)),container,false);
+ const text=JSON.stringify(plain(container.children));assert.doesNotMatch(text,/Show more|is-later/);
+});

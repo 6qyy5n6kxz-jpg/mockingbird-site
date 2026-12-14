@@ -2,6 +2,7 @@
  'use strict';
  const labels={live_music:'Live music',trivia:'Trivia',book_club:'Book club',game_night:'Game night',holiday:'Holiday',dinner:'Special dinner',community:'Community',seasonal:'Seasonal',other:'Event'};
  const zone='America/New_York';
+ const PAGE=8; // Events shown before "Show more events".
  const text=value=>typeof value==='string'?value:'';
  function safeUrl(value){
   try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';}catch{return '';}
@@ -30,6 +31,10 @@
     signup:event.signup&&typeof event.signup==='object'?{free:event.signup.free===true,open:event.signup.open===true,
      spots_left:Number.isSafeInteger(event.signup.spots_left)&&event.signup.spots_left>=0?event.signup.spots_left:null}:null};
   }).filter(event=>Date.parse(event.ends_at)>=now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at)||a.id.localeCompare(b.id));
+  // Copying an event copies its pin, so a year of pinned monthly nights would bury everything else.
+  // Only the next pinned event of each kind leads the list; the later ones stay in date order.
+  const led=new Set();
+  events.forEach(event=>{if(!event.pinned)return;if(led.has(event.event_type))event.pinned=false;else led.add(event.event_type);});
   return {source:'command-center',events,generated_at:data.generated_at};
  }
  function createLoader(fetcher){
@@ -67,7 +72,7 @@
  function eventSchema(events,pageUrl){
   const place={'@type':'Place',name:'The Mockingbird on Mill Road',address:{'@type':'PostalAddress',streetAddress:'4408 N. Elliston-Trowbridge Rd.',
    addressLocality:'Graytown',addressRegion:'OH',postalCode:'43432',addressCountry:'US'}};
-  return events.slice(0,50).map(event=>{
+  return events.slice(0,100).map(event=>{
    const item={'@context':'https://schema.org','@type':'Event',name:event.title,startDate:event.starts_at,endDate:event.ends_at,
     eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:place,
     organizer:{'@type':'Organization',name:'The Mockingbird on Mill Road',url:'https://themockingbirdonmillroad.com/'},
@@ -152,6 +157,15 @@
   const ordered=data.events.filter(event=>event.pinned).concat(data.events.filter(event=>!event.pinned));
   const grouped=!preview&&ordered.length>=6;
   const seenMonths=new Set();
+  // Later events (and their month headings) start hidden, but stay on the page for links and search engines.
+  const limited=!preview&&ordered.length>PAGE,cards=[],headings=[];let shown=limited?PAGE:ordered.length,showMore,count;
+  const later=(element,hide)=>{element.className=element.className.replace(/ ?is-later/,'')+(hide?' is-later':'');};
+  const sync=()=>{
+   cards.forEach((card,index)=>later(card,index>=shown));
+   headings.forEach(item=>later(item.element,item.at>=shown));
+   if(showMore){const left=cards.length-shown;later(showMore,left<=0);count.textContent=left>0?`Showing ${shown} of ${cards.length} events`:`Showing all ${cards.length} events`;}
+  };
+  const reveal=total=>{if(total>shown){shown=Math.min(total,cards.length);sync();}};
   if(!preview)injectEventSchema(data.events);
   if(grouped){
    const months=[];
@@ -159,7 +173,13 @@
    if(months.length>1){
     const nav=node('nav',null,'events-jump');nav.setAttribute('aria-label','Jump to month');
     nav.appendChild(node('span','Jump to:','events-jump-label'));
-    months.forEach(month=>{const link=node('a',month.label.replace(/ \d{4}$/,''),'events-jump-link');link.href=`#events-${month.key}`;nav.appendChild(link);});
+    months.forEach(month=>{
+     // A year of events can include the same month twice, so those two keep their year.
+     const name=month.label.replace(/ \d{4}$/,''),twice=months.filter(m=>m.label.startsWith(name+' ')).length>1;
+     const link=node('a',twice?month.label:name,'events-jump-link');link.href=`#events-${month.key}`;
+     link.addEventListener('click',()=>{const heading=headings.find(item=>item.key===month.key);if(heading)reveal(heading.at+PAGE);});
+     nav.appendChild(link);
+    });
     container.appendChild(nav);
    }
   }
@@ -168,7 +188,7 @@
     const key=monthKey(event);
     if(!seenMonths.has(key)){
      seenMonths.add(key);
-     const heading=node('h2',monthLabel(event),'events-month-heading');heading.id=`events-${key}`;heading.tabIndex=-1;container.appendChild(heading);
+     const heading=node('h2',monthLabel(event),'events-month-heading');heading.id=`events-${key}`;heading.tabIndex=-1;headings.push({key,at:cards.length,element:heading});container.appendChild(heading);
     }
    }
    const card=node('article',null,(preview?'home-event-card fade-in':'card fade-in')+(event.pinned?' event-pinned':''));
@@ -216,7 +236,7 @@
    }else if(event.registration_mode==='formspree'){
     if(event.registration_deadline)body.appendChild(node('p',`Register by ${event.registration_deadline} at 11:59 PM Eastern.`,'note'));
     if(preview){const link=node('a','Register','btn btn-primary');link.href=(root.Mockingbird?.withBase('/events/')||'/events/')+'#event-'+encodeURIComponent(event.id);body.appendChild(link);}
-    else{card.id='event-'+event.id;const details=node('details',null,'event-registration-container');details.appendChild(node('summary','Register','btn btn-primary'));details.appendChild(registrationForm(event));body.appendChild(details);}
+    else{const details=node('details',null,'event-registration-container');details.appendChild(node('summary','Register','btn btn-primary'));details.appendChild(registrationForm(event));body.appendChild(details);}
    }else if(event.reservation_url){
     const free=event.signup?.free===true,full=free&&event.signup.open&&event.signup.spots_left===0;
     if(free&&event.signup.open&&event.signup.spots_left>0)body.appendChild(node('p',`Free · ${event.signup.spots_left} ${event.signup.spots_left===1?'spot':'spots'} left`,'event-spots'));
@@ -225,8 +245,24 @@
     link.href=event.reservation_url;link.target='_blank';link.rel='noopener noreferrer';body.appendChild(link);
    }
    if(preview){const link=node('a','View events →','btn btn-secondary');link.href=root.Mockingbird?.withBase('/events/')||'/events/';body.appendChild(link);}
-   card.appendChild(body);container.appendChild(card);
+   if(!preview){card.id='event-'+event.id;card.tabIndex=-1;}
+   cards.push(card);card.appendChild(body);container.appendChild(card);
   });
+  if(limited){
+   const wrap=node('div',null,'events-more-wrap');
+   count=node('p',null,'note');count.setAttribute('role','status');
+   showMore=node('button','Show more events','btn btn-primary');showMore.type='button';
+   showMore.addEventListener('click',()=>{const first=cards[shown];reveal(shown+PAGE);first?.focus({preventScroll:true});});
+   wrap.appendChild(count);wrap.appendChild(showMore);container.appendChild(wrap);sync();
+  }
+  // A link straight to one event or month (from the home page, a post or Google) opens the list far enough to show it.
+  const target=!preview&&text(root.location?.hash).slice(1);
+  if(target){
+   let wanted='';try{wanted=decodeURIComponent(target);}catch{wanted=target;}
+   const index=cards.findIndex(card=>card.id===wanted),month=headings.find(item=>item.element.id===wanted);
+   if(index>=0){reveal(index+1);cards[index].scrollIntoView?.();}
+   else if(month){reveal(month.at+PAGE);month.element.scrollIntoView?.();}
+  }
  }
  root.MockingbirdPublicEvents={load:createLoader((...args)=>root.fetch(...args)),createLoader,normalizeFeed,safeUrl,safeFormspree,registrationClosed,registrationForm,when,render,flyerSources,eventSchema};
 })(typeof window==='undefined'?globalThis:window);
