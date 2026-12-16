@@ -34,22 +34,10 @@
               "priceText": "$9.00 | $17.50"
             },
             {
-              "name": "Gateway Vinho Verde",
-              "meta": "",
-              "description": "",
-              "priceText": "$9.00 | $15.50"
-            },
-            {
               "name": "House of Brown Chardonnay",
               "meta": "USA",
               "description": "Dry + fresh, apple + citrus",
               "priceText": "$9.00 | $26.50"
-            },
-            {
-              "name": "Seméli Mountain Sun Rosé",
-              "meta": "GRC",
-              "description": "Dry + fresh, strawberry + melon",
-              "priceText": "$9.00 | $23.00"
             },
             {
               "name": "Cantina Colli Euganei Pinot Grigio",
@@ -97,12 +85,6 @@
               "priceText": "$9.00 | $16.50"
             },
             {
-              "name": "Raphael Merlot",
-              "meta": "FRA",
-              "description": "Dry + soft, plum + red berry",
-              "priceText": "$9.00 | $20.00"
-            },
-            {
               "name": "Stump Jump Shiraz",
               "meta": "",
               "description": "",
@@ -115,12 +97,6 @@
               "priceText": "$9.00 | $30.00"
             },
             {
-              "name": "Graziano Cabernet Sauvignon",
-              "meta": "",
-              "description": "",
-              "priceText": "$9.00 | $17.50"
-            },
-            {
               "name": "Heron Cabernet Sauvignon",
               "meta": "USA",
               "description": "Dry + firm, black cherry + cocoa",
@@ -131,12 +107,45 @@
               "meta": "FRA",
               "description": "Dry + savory, blackberry + pepper",
               "priceText": "$9.00 | $24.50"
-            },
+            }
+          ]
+        },
+        {
+          "title": "",
+          "priceHeader": [
+            "Glass",
+            "Bottle"
+          ],
+          "items": [
             {
-              "name": "Krš Crni Blatina",
+              "name": "Charles Gonnet Vin de Savoie Chignin",
               "meta": "",
               "description": "",
-              "priceText": "$9.00 | $25.50"
+              "priceText": "$9.00 | $31.00"
+            },
+            {
+              "name": "Château Terrier Des Cailloux Merlot",
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $20.00"
+            },
+            {
+              "name": "Grayson Zinfandel",
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $17.50"
+            },
+            {
+              "name": "Jasci Pecorino",
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $23.00"
+            },
+            {
+              "name": "Périgord",
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $18.50"
             }
           ]
         }
@@ -256,7 +265,7 @@
               "name": "Ghost Tree Canoe Brew",
               "meta": "",
               "description": "Crisp + refreshing, floral hops + clean malt",
-              "priceText": "Can $4.50 · To Go 4 Pack $15.00 · To Go 6 pack $20.00"
+              "priceText": "Can $2.00 · To Go 4 Pack $8.00 · To Go 6 pack $12.00"
             },
             {
               "name": "Great Lakes Barrel-Aged Rye",
@@ -286,7 +295,7 @@
               "name": "Sonder Raspberry Divot",
               "meta": "",
               "description": "Tart + refreshing, raspberry + lemon tea",
-              "priceText": "Can $2.00 · To Go 6 pack $12.00"
+              "priceText": "Can $2.00 · To Go 4 Pack $8.00 · To Go 6 pack $12.00"
             },
             {
               "name": "Żywiec Lager",
@@ -367,12 +376,6 @@
               "meta": "",
               "description": "Strawberry vodka lemonade",
               "priceText": "$7.00 | $24.00 | $32.00"
-            },
-            {
-              "name": "Lone River Ranch Water",
-              "meta": "",
-              "description": "Tequila seltzer – lime, agave + crisp finish",
-              "priceText": "$4.00 | $14.00 | $18.00"
             },
             {
               "name": "Spikeade Electric Orange",
@@ -475,7 +478,7 @@
               "priceText": "Can $6.00 · To Go 4 Pack $20.00 · To Go 6 pack $27.00"
             },
             {
-              "name": "Samuel Adams Non-Alcoholic Hazy IPA",
+              "name": "Samuel Adam’s Non-Alcoholic Hazy IPA",
               "meta": "",
               "description": "",
               "priceText": "Can $4.50 · To Go 4 Pack $15.00 · To Go 6 pack $20.00"
@@ -513,362 +516,372 @@
       "title": "Bottle Shop",
       "subsections": [
         {
-          "title": "Red",
+          "title": "Reds",
+          "priceHeader": [
+            "Glass",
+            "Bottle"
+          ],
           "items": [
             {
-              "name": "Aves Cab Bottle",
-              "prices": {
-                "bottle": "$17.79"
-              }
+              "name": "Graziano Cabernet Sauvignon",
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $17.50"
             },
             {
-              "name": "Aves Merlot Bottle",
-              "prices": {
-                "bottle": "$17.15"
-              }
-            },
-            {
-              "name": "Breaking Bread",
-              "prices": {
-                "bottle": "$28.59"
-              }
-            },
-            {
-              "name": "Bura Galeria",
-              "prices": {
-                "bottle": "$34.31"
-              }
-            },
-            {
-              "name": "Camino De Navaherreros Tinto 2023",
-              "prices": {
-                "bottle": "$20.00"
-              }
-            },
-            {
-              "name": "Chateau Virgile Cuvee l'Eneide",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            },
-            {
-              "name": "Cotesdu Rhone Rouge Chat Fou 2022",
-              "prices": {
-                "bottle": "$25.00"
-              }
-            },
-            {
-              "name": "d'Arry's Original Grenache Shiraz",
-              "prices": {
-                "bottle": "$22.87"
-              }
-            },
-            {
-              "name": "Dry Canyon",
-              "prices": {
-                "bottle": "$19.23"
-              }
-            },
-            {
-              "name": "Fruiandise Domaine Côtes du Rhône",
-              "prices": {
-                "bottle": "$16.63"
-              }
-            },
-            {
-              "name": "High Def, Sweet Red Bottle",
-              "prices": {
-                "bottle": "$16.11"
-              }
-            },
-            {
-              "name": "House Of Brown Red Blend",
-              "prices": {
-                "bottle": "$27.55"
-              }
-            },
-            {
-              "name": "Idlewild Flora & Fauna Red",
-              "prices": {
-                "bottle": "$25.47"
-              }
-            },
-            {
-              "name": "Juan Gil Silver Label",
-              "prices": {
-                "bottle": "$25.47"
-              }
-            },
-            {
-              "name": "Juliette Avril Cairanne",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            },
-            {
-              "name": "Krs Crni Blatina Suho Vino Bottle",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            },
-            {
-              "name": "L'Opera Vino Rosso Bottle",
-              "prices": {
-                "bottle": "$20.79"
-              }
-            },
-            {
-              "name": "Laely Cab",
-              "prices": {
-                "bottle": "$55.63"
-              }
-            },
-            {
-              "name": "Lava Cap Zinfandel",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            },
-            {
-              "name": "Markou eMeis",
-              "prices": {
-                "bottle": "$27.55"
-              }
-            },
-            {
-              "name": "Monte Oton Bottle",
-              "prices": {
-                "bottle": "$18.19"
-              }
-            },
-            {
-              "name": "Rio Madre Rioja Graciano Bottle",
-              "prices": {
-                "bottle": "$20.79"
-              }
-            },
-            {
-              "name": "Sans Soufre Rainbows & Cherries",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            },
-            {
-              "name": "Stump Jump Shiraz BT",
-              "prices": {
-                "bottle": "$21.83"
-              }
-            },
-            {
-              "name": "Surani",
-              "prices": {
-                "bottle": "$26.51"
-              }
+              "name": "Krš Crni Blatina",
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $23.00"
             }
           ]
         },
         {
-          "title": "Top Shelf",
+          "title": "Whites/Rosé",
+          "priceHeader": [
+            "Glass",
+            "Bottle"
+          ],
           "items": [
-            {
-              "name": "2018 Storybook Mt Zin",
-              "prices": {
-                "bottle": "$54.59"
-              }
-            },
-            {
-              "name": "Owl & The Dust Bowl",
-              "prices": {
-                "bottle": "$43.67"
-              }
-            },
-            {
-              "name": "Revelry Reveler Top Shelf",
-              "prices": {
-                "bottle": "$42.11"
-              }
-            },
-            {
-              "name": "Meeker Merlot Handprint",
-              "prices": {
-                "bottle": "$47.83"
-              }
-            },
-            {
-              "name": "2021 Clio top Shelf",
-              "prices": {
-                "bottle": "$72.27"
-              }
-            },
-            {
-              "name": "2021 El Nido Top Shelf",
-              "prices": {
-                "bottle": "$169.99"
-              }
-            },
-            {
-              "name": "Andrew Geoffrey Cab Franc TOP SHELF",
-              "prices": {
-                "bottle": "$105.03"
-              }
-            },
-            {
-              "name": "Andrew Geoffrey Cab Sauv TOP SHELF",
-              "prices": {
-                "bottle": "$105.03"
-              }
-            },
-            {
-              "name": "Cote-Rotie Top Shelf",
-              "prices": {
-                "bottle": "$109.19"
-              }
-            },
-            {
-              "name": "Far Mountain Fission Cab",
-              "prices": {
-                "bottle": "$89.43"
-              }
-            },
-            {
-              "name": "Figgins Top Shelf",
-              "prices": {
-                "bottle": "$114.39"
-              }
-            },
-            {
-              "name": "Juan Gil Blue Label Top Shelf",
-              "prices": {
-                "bottle": "$54.59"
-              }
-            }
-          ]
-        },
-        {
-          "title": "White",
-          "items": [
-            {
-              "name": "2020 O Fillo Albarino",
-              "prices": {
-                "bottle": "$21.83"
-              }
-            },
-            {
-              "name": "Sourgal Moscato d'Asti Bottle",
-              "prices": {
-                "bottle": "$21.83"
-              }
-            },
-            {
-              "name": "Casa Silva Sauvignon Gris Bottle",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            },
-            {
-              "name": "Devil's Corner Chardonnay",
-              "prices": {
-                "bottle": "$25.47"
-              }
-            },
-            {
-              "name": "Frizzante",
-              "prices": {
-                "bottle": "$17.15"
-              }
-            },
             {
               "name": "Gateway Vinho Verde",
-              "prices": {
-                "bottle": "$16.11"
-              }
+              "meta": "",
+              "description": "",
+              "priceText": "$9.00 | $15.50"
             },
             {
-              "name": "Madonna Kabinett",
-              "prices": {
-                "bottle": "$19.23"
-              }
-            },
-            {
-              "name": "Masciarelli Trebbiano Bottle",
-              "prices": {
-                "bottle": "$20.79"
-              }
-            },
-            {
-              "name": "Vega Sindoa Chardonnay Bottle",
-              "prices": {
-                "bottle": "$25.47"
-              }
-            },
-            {
-              "name": "Zoli Inzolia",
-              "prices": {
-                "bottle": "$26.51"
-              }
+              "name": "Seméli Mountain Sun Rosé",
+              "meta": "GRC",
+              "description": "Dry + fresh, strawberry + melon",
+              "priceText": "$9.00 | $23.00"
             }
           ]
         },
         {
-          "title": "Rosé",
-          "items": [
-            {
-              "name": "Bodegas Muga Rioja Rosado",
-              "prices": {
-                "bottle": "$18.00"
-              }
-            },
-            {
-              "name": "Dancing Crow Rosé Bottle",
-              "prices": {
-                "bottle": "$25.47"
-              }
-            },
-            {
-              "name": "House Of Brown Rosé Bottle",
-              "prices": {
-                "bottle": "$27.55"
-              }
-            },
-            {
-              "name": "Petit Cochon Rose Bottle",
-              "prices": {
-                "bottle": "$27.55"
-              }
-            }
-          ]
-        },
-        {
-          "title": "Bubbly",
-          "items": [
-            {
-              "name": "Pomalo Pet Nat Debit Bottle",
-              "prices": {
-                "bottle": "$26.51"
-              }
-            }
-          ]
-        },
-        {
-          "title": "Port / Dessert",
+          "title": "",
+          "priceHeader": [
+            "Price"
+          ],
           "items": [
             {
               "name": "Alvear Cream",
-              "prices": {
-                "bottle": "$17.15"
-              }
+              "meta": "",
+              "description": "",
+              "priceText": "$20.00"
             },
             {
-              "name": "Riversaltes Ambre",
-              "prices": {
-                "bottle": "$36.91"
-              }
+              "name": "ANDREW GEOFFREY CAB FRANC 17",
+              "meta": "",
+              "description": "",
+              "priceText": "$82.00"
+            },
+            {
+              "name": "ANDREW GEOFFREY CAB SAUV 08",
+              "meta": "",
+              "description": "",
+              "priceText": "$99.00"
+            },
+            {
+              "name": "ANDREW GEOFFREY CAB SAUV 15",
+              "meta": "",
+              "description": "",
+              "priceText": "$99.00"
+            },
+            {
+              "name": "ANDREW GEOFFREY CAB SAUV 17",
+              "meta": "",
+              "description": "",
+              "priceText": "$99.00"
+            },
+            {
+              "name": "Apaltagua Coleccion Pinot Noir Limited Edition Valle de San Antonio",
+              "meta": "",
+              "description": "",
+              "priceText": "$15.00"
+            },
+            {
+              "name": "Bodegas Olivares Rosado",
+              "meta": "",
+              "description": "",
+              "priceText": "$15.00"
+            },
+            {
+              "name": "BREAKING BREAD GRENACHE 19",
+              "meta": "",
+              "description": "",
+              "priceText": "$20.00"
+            },
+            {
+              "name": "Bura-Mrgudic Peljesac Peninsula Galeria",
+              "meta": "",
+              "description": "",
+              "priceText": "$25.00"
+            },
+            {
+              "name": "Ca' Furlan Prosecco Extra Dry Cuvée Beatrice",
+              "meta": "",
+              "description": "",
+              "priceText": "$17.00"
+            },
+            {
+              "name": "Camino de Navaherreros Tinto",
+              "meta": "",
+              "description": "",
+              "priceText": "$22.00"
+            },
+            {
+              "name": "Cantina Colli Euganei Prosecco",
+              "meta": "",
+              "description": "",
+              "priceText": "$15.00"
+            },
+            {
+              "name": "Champagne Gratiot-Pillière Champagne Brut",
+              "meta": "",
+              "description": "",
+              "priceText": "$65.00"
+            },
+            {
+              "name": "Chat Fou Côtes du Rhône",
+              "meta": "",
+              "description": "",
+              "priceText": "$25.00"
+            },
+            {
+              "name": "Château D'Hanteillan Haut-Médoc",
+              "meta": "",
+              "description": "",
+              "priceText": "$20.00"
+            },
+            {
+              "name": "Chateau German Castillon Côtes de Bordeaux",
+              "meta": "",
+              "description": "",
+              "priceText": "$13.00"
+            },
+            {
+              "name": "Château La Perrière Bordeaux",
+              "meta": "",
+              "description": "",
+              "priceText": "$15.00"
+            },
+            {
+              "name": "Clio",
+              "meta": "",
+              "description": "",
+              "priceText": "$60.00"
+            },
+            {
+              "name": "d'Arenberg The Originals Shiraz Grenache d'Arry's Original McLaren Vale",
+              "meta": "",
+              "description": "",
+              "priceText": "$22.00"
+            },
+            {
+              "name": "Domaine de Rancy Rivesaltes Ambré",
+              "meta": "",
+              "description": "",
+              "priceText": "$40.00"
+            },
+            {
+              "name": "Domaine Juliette Avril Cuvée Maily's Cairanne Red",
+              "meta": "",
+              "description": "",
+              "priceText": "$23.00"
+            },
+            {
+              "name": "E. Guigal Côte-Rôtie Brune et Blonde de Guigal",
+              "meta": "",
+              "description": "",
+              "priceText": "$75.00"
+            },
+            {
+              "name": "El Nido",
+              "meta": "",
+              "description": "",
+              "priceText": "$150.00"
+            },
+            {
+              "name": "Far Mountain Cabernet Sauvignon Fission Sonoma Valley",
+              "meta": "",
+              "description": "",
+              "priceText": "$60.00"
+            },
+            {
+              "name": "Far Mountain Cabernet Sauvignon Moon Montecillo Mountain District",
+              "meta": "",
+              "description": "",
+              "priceText": "$120.00"
+            },
+            {
+              "name": "Figgins Walla Walla Estate Red",
+              "meta": "",
+              "description": "",
+              "priceText": "$220.00"
+            },
+            {
+              "name": "Glunz Family Winery and Cellars Vin Glögg A Winter Wine",
+              "meta": "",
+              "description": "",
+              "priceText": "$16.00"
+            },
+            {
+              "name": "Haart Piesporter Kabinett",
+              "meta": "",
+              "description": "",
+              "priceText": "$30.00"
+            },
+            {
+              "name": "Henriques and Henriques Rainwater",
+              "meta": "",
+              "description": "",
+              "priceText": "$20.00"
+            },
+            {
+              "name": "House Of Brown Red Blend",
+              "meta": "",
+              "description": "",
+              "priceText": "$18.00"
+            },
+            {
+              "name": "Huber Sparkling Rosé",
+              "meta": "",
+              "description": "",
+              "priceText": "$20.00"
+            },
+            {
+              "name": "Idlewild Flora & Fauna Red",
+              "meta": "",
+              "description": "",
+              "priceText": "$25.00"
+            },
+            {
+              "name": "Joh Jos. Prum Wehlener Sonnenuhr Kabinett",
+              "meta": "",
+              "description": "",
+              "priceText": "$73.00"
+            },
+            {
+              "name": "Ken Wright Cellars Pinot Noir Willamette Valley",
+              "meta": "",
+              "description": "",
+              "priceText": "$18.00"
+            },
+            {
+              "name": "KOKOMO CUVEE RED WINE SC 23",
+              "meta": "",
+              "description": "",
+              "priceText": "$24.00"
+            },
+            {
+              "name": "KOKOMO DRY CREEK ZINFANDEL 22",
+              "meta": "",
+              "description": "",
+              "priceText": "$30.00"
+            },
+            {
+              "name": "KOKOMO SONOMA CAB SAUV 2022",
+              "meta": "",
+              "description": "",
+              "priceText": "$34.00"
+            },
+            {
+              "name": "La Grange Tiphaine Montlouis-sur-Loire Clef de Sol Blanc",
+              "meta": "",
+              "description": "",
+              "priceText": "$40.00"
+            },
+            {
+              "name": "Laely Napa Valley Cabernet Sauvignon",
+              "meta": "",
+              "description": "",
+              "priceText": "$40.00"
+            },
+            {
+              "name": "Markou eEmeis",
+              "meta": "",
+              "description": "",
+              "priceText": "$21.00"
+            },
+            {
+              "name": "Mary Taylor Sicilia Annamaria Sala Rosso",
+              "meta": "",
+              "description": "",
+              "priceText": "$16.00"
+            },
+            {
+              "name": "Meeker Merlot",
+              "meta": "",
+              "description": "",
+              "priceText": "$46.00"
+            },
+            {
+              "name": "Muga Rioja",
+              "meta": "",
+              "description": "",
+              "priceText": "$18.00"
+            },
+            {
+              "name": "NALEWKA BABUNI RASPBERRY WINE",
+              "meta": "",
+              "description": "",
+              "priceText": "$21.00"
+            },
+            {
+              "name": "Revelry Vintners The Limited Edition Reveler Red Wine Columbia Valley",
+              "meta": "",
+              "description": "",
+              "priceText": "$33.00"
+            },
+            {
+              "name": "Seméli Estate Feast White",
+              "meta": "",
+              "description": "",
+              "priceText": "$16.00"
+            },
+            {
+              "name": "Storybook Mountain Mayacamas Range Zinfandel",
+              "meta": "",
+              "description": "",
+              "priceText": "$50.00"
+            },
+            {
+              "name": "The Owl & The Dust Devil",
+              "meta": "",
+              "description": "",
+              "priceText": "$35.00"
             },
             {
               "name": "Trentadue Chocolate Amore",
-              "prices": {
-                "bottle": "$34.31"
-              }
+              "meta": "",
+              "description": "",
+              "priceText": "$25.00"
+            },
+            {
+              "name": "Ziraldo Ice Wine",
+              "meta": "",
+              "description": "",
+              "priceText": "$65.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot-drinks",
+      "title": "Hot Drinks",
+      "subsections": [
+        {
+          "title": "",
+          "priceHeader": [
+            "Price"
+          ],
+          "items": [
+            {
+              "name": "Spiked Hot Chocolate",
+              "meta": "",
+              "description": "House hot chocolate with Jackson Morgan: Peppermint Mocha, Salted Caramel, Orange Cream or Irish Scratch’n Cream. Homemade whipped cream on top.",
+              "priceText": "$7.50"
             }
           ]
         }

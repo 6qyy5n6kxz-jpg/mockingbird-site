@@ -1830,6 +1830,24 @@ if (field.id === 'quantity' && (!optsList || !optsList.length)) {
             const p = document.createElement('p');
             p.textContent = item.description || '';
             left.appendChild(p);
+            // Wine details from the Command Center: shown as a small line and used by the wine search.
+            const wine = item.wine;
+            if (wine && (wine.grape || wine.region)) {
+              const grape = document.createElement('p');
+              grape.className = 'drink-wine-detail';
+              grape.textContent = [wine.grape, wine.region].filter(Boolean).join(' · ');
+              left.appendChild(grape);
+            }
+            row.dataset.drinkSearch = [item.name, meta, item.description, wine?.grape, wine?.region, wine?.style, wine?.sweetness, ...(wine?.flavors || []), titleText, sub.title]
+              .filter(Boolean).join(' ').toLowerCase();
+            if (wine) {
+              row.dataset.wine = '1';
+              row.dataset.style = wine.style || '';
+              row.dataset.sweetness = wine.sweetness || '';
+              row.dataset.grape = wine.grape || '';
+              row.dataset.flavors = (wine.flavors || []).join('|');
+            }
+            if (/^[A-Z]{3}$/.test(meta || '')) row.dataset.country = meta;
             const right = document.createElement('div');
             right.className = 'note';
             right.textContent = priceText || '';

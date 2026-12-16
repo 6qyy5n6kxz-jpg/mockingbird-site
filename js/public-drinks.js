@@ -12,8 +12,20 @@
   'bottled wine':{id:'bottled-wine',title:'Bottle Shop'}
  };
  const ORDER=['wine-flights','on-tap','beer-cans','bottled-wine'];
+ // Bottle Shop headings come from each wine's style (set in the Command Center), in this order.
+ // A heading the owner typed (like "Top Shelf") wins; the by-the-glass headings ("Reds", "Whites/Rosé") don't.
+ const STYLE_HEADINGS=[['red','Reds'],['white','Whites'],['rosé','Rosé'],['sparkling','Sparkling'],['orange','Orange'],['dessert','Dessert + Port']];
+ const GENERIC_HEADING=/^(reds?|whites?|ros[eé]|whites?\s*\/\s*ros[eé]|bubbly|sparkling)$/i;
+ const STYLES=new Set(STYLE_HEADINGS.map(([style])=>style)),SWEETNESS=new Set(['dry','off-dry','sweet']);
  const text=(value,max)=>typeof value==='string'&&value.trim()?value.trim().slice(0,max):'';
  const money=cents=>`$${(cents/100).toFixed(2)}`;
+ // Grape, region, style, sweetness and flavor notes, for the wine search. Only present when the Command Center has them.
+ function wineDetails(item){
+  const flavors=Array.isArray(item.flavors)?item.flavors.map(f=>text(f,24).toLowerCase()).filter(Boolean).slice(0,6):[];
+  const wine={grape:text(item.grape,80),region:text(item.region,80),style:STYLES.has(item.style)?item.style:'',
+   sweetness:SWEETNESS.has(item.sweetness)?item.sweetness:'',flavors};
+  return wine.grape||wine.region||wine.style||wine.sweetness||flavors.length?wine:null;
+ }
  const slug=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'drinks';
 
  function normalizeFeed(data,now=Date.now()){
@@ -32,20 +44,29 @@
      if(!Number.isSafeInteger(p?.cents)||p.cents<=0)throw new Error('Invalid price');
      return {label:text(p.label,40),value:money(p.cents)};
     });
-    const title=text(item.group,40)||defaultGroup;
+    const wine=wineDetails(item);
+    const typed=text(item.group,40);
+    const byStyle=known.id==='bottled-wine'&&wine?.style&&(!typed||GENERIC_HEADING.test(typed))?STYLE_HEADINGS.find(([s])=>s===wine.style)[1]:'';
+    const title=byStyle||typed||defaultGroup;
     let group=groups.find(g=>g.title===title);
     if(!group){group={title,items:[]};groups.push(group);}
-    group.items.push({name:itemName,meta:text(item.origin,24),description:text(item.description,160),prices});
+    group.items.push({name:itemName,meta:text(item.origin,24),description:text(item.description,160),prices,...(wine?{wine}:{})});
    }
-   return {...known,subsections:groups.map(group=>{
+   const subsections=groups.map(group=>{
     // One shared column header when every drink in the list has the same serving sizes;
     // otherwise each drink names its own (Pint $6.50 · Pitcher $22.00).
     const labels=group.items[0]?.prices.map(p=>p.label)||[];
     const same=group.items.every(i=>i.prices.length===labels.length&&i.prices.every((p,n)=>p.label===labels[n]));
     return {title:group.title,priceHeader:same?(labels.every(Boolean)?labels:['Price']):[],
      items:group.items.map(i=>({name:i.name,meta:i.meta,description:i.description,
-      priceText:same?i.prices.map(p=>p.value).join(' | '):i.prices.map(p=>p.label?`${p.label} ${p.value}`:p.value).join(' · ')}))};
-   })};
+      priceText:same?i.prices.map(p=>p.value).join(' | '):i.prices.map(p=>p.label?`${p.label} ${p.value}`:p.value).join(' · '),...(i.wine?{wine:i.wine}:{})}))};
+   });
+   // Bottle Shop: style headings in wine-list order, typed headings (Top Shelf) after, anything else last.
+   if(known.id==='bottled-wine'){
+    const rank=g=>{const i=STYLE_HEADINGS.findIndex(([,t])=>t===g.title);return i>=0?i:g.title?STYLE_HEADINGS.length:STYLE_HEADINGS.length+1;};
+    subsections.sort((a,b)=>rank(a)-rank(b));
+   }
+   return {...known,subsections};
   }).filter(section=>section.subsections.length).reduce((all,section)=>{
    const same=all.find(s=>s.id===section.id);
    if(same)same.subsections.push(...section.subsections);else all.push(section);
@@ -58,7 +79,8 @@
   return {source:'command-center',sections};
  }
 
- // Keep the hand-kept Bottle Shop until its bottles are in the POS (config drinks_bottle_shop_source: "file").
+ // Optional: show the hand-kept Bottle Shop instead of the POS one (config drinks_bottle_shop_source: "file").
+ // Since December 2026 every bottle is in the POS and the setting is "pos".
  function withFileBottleShop(live,file){
   const shop=(file?.sections||[]).find(s=>s.id==='bottled-wine');
   const sections=live.sections.filter(s=>s.id!=='bottled-wine');

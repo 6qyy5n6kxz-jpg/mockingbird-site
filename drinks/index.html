@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,50&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/styles.css?v=7">
+  <link rel="stylesheet" href="../css/styles.css?v=8">
   <link rel="stylesheet" href="../css/brand.css">
   <script src="../js/base.js"></script>
   <link rel="icon" type="image/svg+xml" data-favicon="svg">
@@ -103,7 +103,7 @@
 <p><span data-suggest>Try <strong data-drink>Żywiec Porter</strong> for chocolate, caramel and smooth roast.</span> <span data-suggest><strong data-drink>DuClaw Sweet Baby Jesus</strong> brings chocolate and peanut butter.</span> <span data-suggest>In season on tap: <strong data-drink>Heart State Gourdeous Vanilla Pumpkin Porter</strong>.</span></p>
 </article>
 <article class="card" data-flavor-guide><h3>If you like seltzers like White Claw…</h3>
-<p><span data-suggest>We have <strong data-drink>White Claw Black Cherry</strong>.</span> <span data-suggest>Want something new? <strong data-drink>Lone River Ranch Water</strong> is a tequila seltzer with lime and agave.</span> <span data-suggest>Skipping alcohol? There’s <strong data-drink>White Claw Zero Proof Black Cherry</strong> and more Zero Proof flavors.</span></p>
+<p><span data-suggest>We have <strong data-drink>White Claw Black Cherry</strong>.</span> <span data-suggest>Skipping alcohol? There’s <strong data-drink>White Claw Zero Proof Black Cherry</strong> and more Zero Proof flavors.</span></p>
 </article>
 <article class="card" data-flavor-guide><h3>If you like sweet, fruity drinks…</h3>
 <p><span data-suggest>Try <strong data-drink>Peach Mango Sangria</strong> or <strong data-drink>Cucumber Lime Sangria</strong> on tap.</span> <span data-suggest><strong data-drink>Ace Pineapple Cider</strong> is on tap too.</span> <span data-suggest>In a can, <strong data-drink>Dragon Heart</strong> is lightly sweet, with cherry and raspberry.</span> <span data-suggest><strong data-drink>Heart of Glass Vodka Lemonade</strong> is a strawberry vodka lemonade.</span></p>
@@ -185,8 +185,9 @@
 
   <button class="back-to-top" aria-label="Back to top">↑</button>
 
-  <script src="../js/public-drinks.js"></script>
-  <script src="../js/main.js?v=5"></script>
+  <script src="../js/public-drinks.js?v=2"></script>
+  <script src="../js/drinks-search.js?v=1"></script>
+  <script src="../js/main.js?v=6"></script>
   <script>
     (async function() {
       const [drinks, site] = await Promise.all([
@@ -199,6 +200,7 @@
         console.log('drinks init', { hasContainer: !!document.getElementById('drinks-container'), sections: drinks?.sections?.length || 0, sectionIds: (drinks?.sections || []).map((s) => s.id), renderDrinksType: typeof fn, renderDrinksName: fn?.name, renderDrinksSnippet: fnStr });
       }
       Mockingbird.renderDrinks(drinks, site);
+      window.MockingbirdDrinkSearch?.init(document, window);
     })();
   </script>
 </body>

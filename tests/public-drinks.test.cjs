@@ -65,3 +65,30 @@ test('disabled config, bad endpoints, errors and malformed or stale feeds fall b
  assert.throws(()=>normalize({...feed(),sections:[]}));
  assert.throws(()=>normalize({...feed(),sections:[{name:'On Tap',items:[{name:'X',prices:[{label:'Pint',cents:0}]}]}]}));
 });
+
+test('wine details ride along for the search, and the Bottle Shop groups by style',()=>{
+ const data=feed();
+ data.sections[1].items[0]={...data.sections[1].items[0],grape:'Moscato',region:'Piedmont',style:'white',sweetness:'sweet',flavors:['Peach','floral',7,' ']};
+ data.sections[3].items=[
+  {name:'Fictional Port',style:'dessert',prices:[{label:null,cents:3000}]},
+  {name:'Fictional Cab',group:'Reds',style:'red',grape:'Cabernet Sauvignon',prices:[{label:null,cents:4000}]},
+  {name:'Fictional Special',group:'Top Shelf',style:'red',prices:[{label:null,cents:9000}]},
+  {name:'Fictional Mystery',prices:[{label:null,cents:2000}]},
+  {name:'Fictional Bubbles',style:'sparkling',sweetness:'nope',prices:[{label:null,cents:2500}]}];
+ const result=api().normalizeFeed(data);
+ const moscato=result.sections[0].subsections[0].items[0];
+ assert.deepEqual({...moscato.wine,flavors:[...moscato.wine.flavors]},{grape:'Moscato',region:'Piedmont',style:'white',sweetness:'sweet',flavors:['peach','floral']});
+ assert.equal(result.sections[0].subsections[1].items[0].wine,undefined,'no details, no wine block');
+ const shop=result.sections.find(s=>s.id==='bottled-wine');
+ assert.deepEqual([...shop.subsections].map(s=>[s.title,[...s.items].map(i=>i.name).join()]),[
+  ['Reds','Fictional Cab'],['Sparkling','Fictional Bubbles'],['Dessert + Port','Fictional Port'],['Top Shelf','Fictional Special'],['','Fictional Mystery']]);
+ assert.equal(shop.subsections[1].items[0].wine.sweetness,'','unknown sweetness is dropped');
+});
+
+test('the Bottle Shop now comes from the POS',async()=>{
+ const config=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/public-content.json'),'utf8'));
+ assert.equal(config.drinks_bottle_shop_source,'pos');
+ let n=0;
+ const result=await api().createLoader(async()=>response(++n===1?config:feed()))(x=>x,async()=>fileDrinks);
+ assert.equal(result.sections.find(s=>s.id==='bottled-wine').subsections[0].items[0].name,'POS Bottle');
+});
