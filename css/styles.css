@@ -3446,7 +3446,12 @@ textarea {
   font-size: 14px;
 }
 
+/* Bottles now carry a short tasting note and grape line from the Command Center; empty lines stay hidden. */
 .drink-section-bottled-wine .menu-item p {
+  font-size: 13px;
+}
+
+.drinks-page .menu-item p:empty {
   display: none;
 }
 
@@ -4326,3 +4331,92 @@ button.calendar-day { font: inherit; cursor: pointer; width: 100%; padding: 0; }
 .event-description.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .event-more { display: flex; align-items: center; width: fit-content; min-height: 44px; padding: 0; margin: -4px 0 10px; font-weight: 600; }
 .footer-icon[aria-label="Facebook"] svg, .social-icon[aria-label="Facebook"] svg { transform: scale(1.7); }
+
+/* Wine search on the Drinks page (js/drinks-search.js) */
+.drink-search {
+  margin-top: 36px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+.drink-search-title {
+  margin: 0;
+  font-size: 20px;
+}
+.drink-search input[type="search"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+}
+.drink-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.drink-filter {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.drink-filter select {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+}
+.drink-flavor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.drink-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.drink-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.drink-search-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.drink-search-status {
+  margin: 0;
+}
+.drink-clear {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.drinks-page .menu-item p.drink-wine-detail {
+  font-size: 13px;
+  color: var(--muted, #5b6560);
+}
+.drinks-list.is-filtered .drink-section-flight-continuation {
+  margin-top: 0;
+}
