@@ -4420,3 +4420,8 @@ button.calendar-day { font: inherit; cursor: pointer; width: 100%; padding: 0; }
 .drinks-list.is-filtered .drink-section-flight-continuation {
   margin-top: 0;
 }
+
+/* Keep flex and grid layout rules from revealing filtered drinks. */
+.drinks-page .menu-item[hidden],
+.drinks-page .drink-subsection[hidden],
+.drinks-page .drink-section[hidden] { display: none !important; }

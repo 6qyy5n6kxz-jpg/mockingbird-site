@@ -4,7 +4,7 @@
  // data-style, data-sweetness, data-country, data-grape, data-flavors), so it needs no extra requests.
  // Typing searches every drink; the wine filters (style, sweetness, country, grape, flavor) show wines only.
  // Filters are kept in the address (?country=ITA&flavor=cherry) so a search can be shared or bookmarked.
- const COUNTRIES={USA:'United States',FRA:'France',ITA:'Italy',ESP:'Spain',PRT:'Portugal',DEU:'Germany',AUT:'Austria',AUS:'Australia',
+ const COUNTRIES={BIH:'Bosnia and Herzegovina',USA:'United States',FRA:'France',ITA:'Italy',ESP:'Spain',PRT:'Portugal',DEU:'Germany',AUT:'Austria',AUS:'Australia',
   NZL:'New Zealand',ARG:'Argentina',CHL:'Chile',ZAF:'South Africa',GRC:'Greece',HRV:'Croatia',POL:'Poland',CAN:'Canada',HUN:'Hungary',
   SVN:'Slovenia',GEO:'Georgia',ISR:'Israel',LBN:'Lebanon',URY:'Uruguay',MEX:'Mexico',ROU:'Romania',BGR:'Bulgaria',MDA:'Moldova',
   CHE:'Switzerland',GBR:'United Kingdom',JPN:'Japan',CZE:'Czechia',SVK:'Slovakia',SRB:'Serbia',MNE:'Montenegro',MKD:'North Macedonia',
@@ -15,6 +15,16 @@
  const countryName=code=>COUNTRIES[code]?`${COUNTRIES[code]} (${code})`:code;
  const norm=value=>String(value||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 
+ // Sparkling is a production style. Keep color searches available too.
+ function color(d){
+  if(d.style!=='sparkling')return d.style;
+  const text=norm(d.drinkSearch).split(/\b(sweet|dry|off-dry)\b/)[0];
+  if(/\b(pink|rose)\b/.test(text))return 'rosé';
+  if(/\breds$/.test(norm(d.drinkSearch)))return 'red';
+  if(['glera','moscato'].includes(norm(d.grape)))return 'white';
+  return '';
+ }
+ const grapesOf=g=>norm(g).split('-').map(s=>s.trim());
  // Does a row match? state = {q, style, sweetness, country, grape, flavor}. Pure, for tests.
  function matches(row,state){
   const d=row.dataset||{};
@@ -24,10 +34,10 @@
   const wineFilter=FILTERS.some(f=>state[f]);
   if(!wineFilter)return true;
   if(d.wine!=='1')return false;
-  if(state.style&&d.style!==state.style)return false;
+  if(state.style&&d.style!==state.style&&color(d)!==state.style)return false;
   if(state.sweetness&&d.sweetness!==state.sweetness)return false;
   if(state.country&&d.country!==state.country)return false;
-  if(state.grape&&norm(d.grape)!==norm(state.grape))return false;
+  if(state.grape&&norm(d.grape)!==norm(state.grape)&&!grapesOf(d.grape).includes(norm(state.grape)))return false;
   if(state.flavor&&!(d.flavors||'').split('|').includes(state.flavor))return false;
   return true;
  }
@@ -41,6 +51,8 @@
    if(d.country)countries.add(d.country);
    if(d.grape)grapes.set(norm(d.grape),d.grape);
    if(d.style)styles.add(d.style);
+   if(color(d))styles.add(color(d));
+   for(const grape of (d.grape||'').split('-').map(g=>g.trim()).filter(Boolean))grapes.set(norm(grape),grape);
    if(d.sweetness)sweetness.add(d.sweetness);
    for(const f of (d.flavors||'').split('|').filter(Boolean))flavors.set(f,(flavors.get(f)||0)+1);
   }
