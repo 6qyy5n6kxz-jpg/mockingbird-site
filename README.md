@@ -39,11 +39,12 @@ only to legacy mode (`enabled:false`).
 - `/menu/` – Menu rendered from `data/menu.json` with a PDF placeholder link.
 - `/specials/` – Weekly specials from `data/specials.json`.
 - `/events/` – Upcoming events with ticket/RSVP actions.
-- `/private-parties/` – Inquiry form with copy-to-clipboard email helper and Stripe deposit options.
+- `/private-parties/` – Private events: capacity, booking windows, $250 venue rental, enhancements (photo booth, live music, Wine & Canvas). `/private-parties/estimate/` is the planner and date request.
 - `/wine-club/` – Early 2027 launch announcement and contact link.
-- `/gift-cards/` – Gift card purchase buttons tied to Stripe Payment Links.
+- `/gift-cards/` – Gift card checkout (currently Clover).
 - `/contact/` – Hours, address, map link, phone/email/social, and a contact form.
 - `404.html` – GitHub Pages 404 fallback.
+- `/jam/`, `/auction/`, `/sponsor/`, `/donate-item/` – Mockingbird Jam 2026 is over; these now redirect to `/events/`.
 
 ## Stripe links
 Paste live Payment Link URLs into `data/payments.json`. Buttons across pages automatically use these values (gift cards, deposits, wine club, and ticketed events).

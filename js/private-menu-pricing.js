@@ -250,8 +250,6 @@
     }),
     enhancements: Object.freeze({
       photoBooth: Object.freeze({ label: 'Digital Photo Booth', price: 200 }),
-      uplighting: Object.freeze({ label: 'Uplighting', price: 100 }),
-      partyAudio: Object.freeze({ label: 'Indoor & Outdoor Party Audio', price: 75 }),
       liveMusicHourly: Object.freeze({ label: 'Live Music by A Change of Plans', price: 100 }),
       wineCanvas: Object.freeze({
         mini: Object.freeze({ label: 'Mini Painting Experience', price: 20 }),

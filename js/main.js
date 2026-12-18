@@ -4389,9 +4389,10 @@ const paymentEnabled =
     const ogImg = resolveImage(site.images?.ogImage || site.defaultSEO?.ogImage || site.openGraphImage || site.heroImage);
     if (ogImg && !document.querySelector('meta[property="og:image"][data-page-seo]')) {
       const ogMeta = document.querySelector('meta[property="og:image"]');
-      if (ogMeta) ogMeta.setAttribute('content', ogImg.src);
+      const ogAbsolute = new URL(ogImg.src, window.location.href).href;
+      if (ogMeta) ogMeta.setAttribute('content', ogAbsolute);
       const twMeta = document.querySelector('meta[name="twitter:image"]');
-      if (twMeta) twMeta.setAttribute('content', ogImg.src);
+      if (twMeta) twMeta.setAttribute('content', ogAbsolute);
     }
     const data = {
       '@context': 'https://schema.org',

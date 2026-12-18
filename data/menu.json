@@ -45,7 +45,7 @@
         { "name": "Pepperoni", "description": "House red sauce, pepperoni, mozzarella, parmesan", "price": 10, "featured": true },
         { "name": "Bacon Onion Jam", "description": "House bacon onion jam, cheese blend, balsamic finish", "price": 10 }
       ],
-      "footer": "Combo available — see Combos above (Combo / Combo Plus)."
+      "footer": "Combo available — see Combos below (Combo / Combo Plus)."
     },
     {
       "name": "Pressed Sandwiches",

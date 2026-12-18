@@ -51,18 +51,18 @@
   </main>
 
   <section class="section alt">
-    <div class="container" id="jam-events-cta"></div>
-  </section>
-
-  <section class="section">
-    <div class="container grid-2">
-      <div id="jam-events-countdown"></div>
-      <div id="jam-signage"></div>
+    <div class="container">
+      <div class="final-cta">
+        <div>
+          <p class="kicker">Private events</p>
+          <h2>Want this room for your own party?</h2>
+          <p class="note">Showers, birthdays, graduations and rehearsal dinners. Up to 50 guests in colder months, 100 in summer with the porch. Book Sunday–Wednesday any time, Thursday–Saturday mornings, or the studio for up to 30 on Friday evenings.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-nav="private-parties">Plan a Private Event</a>
+        </div>
+      </div>
     </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container" id="events-sponsors"></div>
   </section>
 
   <section class="section">
@@ -122,6 +122,7 @@
             <p class="kicker">Explore</p>
             <div class="inline-links">
               <a data-nav="gift-cards">Gift Cards</a>
+              <a data-nav="about">About</a>
               <a data-nav="contact">Contact</a>
             </div>
           </div>
@@ -148,41 +149,24 @@
 
   <button class="back-to-top" aria-label="Back to top">↑</button>
 
-  <script src="../js/main.js?v=6"></script>
+  <script src="../js/main.js?v=7"></script>
   <!-- Public reader is loaded before the event initialization below. -->
-  <script src="../js/public-events.js?v=4"></script>
+  <script src="../js/public-events.js?v=5"></script>
   <script>
     (async function() {
       const cacheBuster = Date.now();
-      const [events, site, auction, sponsors] = await Promise.all([
+      const [events, site] = await Promise.all([
         Mockingbird.fetchJSON(`events.json?cb=${cacheBuster}`, { events: [] }),
-        Mockingbird.sitePromise,
-        Mockingbird.fetchJSON(`auction.json?cb=${cacheBuster}`, { items: [], event: {} }),
-        Mockingbird.fetchJSON(`sponsors.json?cb=${cacheBuster}`, { sponsors: [] })
+        Mockingbird.sitePromise
       ]);
-      Mockingbird.state.auction = auction;
-      Mockingbird.state.sponsors = sponsors;
       if (window.location.search.includes('debug=1')) {
         console.log('events init', { events: events?.events?.length || 0, hasContainer: !!document.getElementById('events-list') });
       }
       Mockingbird.renderEvents(events, site.email);
       Mockingbird.initializeTicketQuantitySelectors();
-      const jamDate = Date.parse(auction.event?.date || '');
-      const jamOver = !Number.isFinite(jamDate) || Date.now() > jamDate + 24 * 60 * 60 * 1000;
-      if (jamOver) {
-        ['jam-events-cta', 'jam-events-countdown', 'events-sponsors'].forEach((id) => document.getElementById(id)?.closest('section')?.remove());
-      } else {
-      Mockingbird.renderFundraisingCtas('jam-events-cta', auction, {
-        title: 'ALS fundraising at Mockingbird Jam',
-        body: 'Support the fundraiser by donating to ALS, sponsoring the event, donating an auction item, or signing up for updates.'
-      });
-      Mockingbird.renderEventCountdown('jam-events-countdown', auction);
-      Mockingbird.renderJamSchedule('jam-signage', auction);
-      Mockingbird.renderSponsors(sponsors, 'events-sponsors');
-      }
       Mockingbird.renderEmailSignup('event-updates-signup', {
-        ...(auction.event?.signup || {}),
-        ...(jamOver ? { title: 'Never miss a night at The Mockingbird', description: 'Get a heads-up about live music, trivia, wine dinners and special events.' } : {})
+        title: 'Never miss a night at The Mockingbird',
+        description: 'Get a heads-up about live music, trivia, wine dinners and special events.'
       });
     })();
   </script>

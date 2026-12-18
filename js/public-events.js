@@ -54,6 +54,16 @@
    }catch{return {source:'command-center',unavailable:true,events:[]};}
   };
  }
+ // Descriptions copied from Facebook use **bold**; show those parts in bold as safe text nodes, never as HTML.
+ function appendFormatted(el,value){
+  const text=String(value||'');
+  if(!/\*\*[^*\n]+\*\*/.test(text)){el.textContent=text;return;}
+  text.split(/(\*\*[^*\n]+\*\*)/).forEach(part=>{
+   if(!part)return;
+   const bold=/^\*\*[^*\n]+\*\*$/.test(part);
+   const piece=root.document.createElement(bold?'strong':'span');piece.textContent=bold?part.slice(2,-2):part;el.appendChild(piece);
+  });
+ }
  function node(tag,value,className){
   const element=root.document.createElement(tag);if(value)element.textContent=value;if(className)element.className=className;return element;
  }
@@ -77,7 +87,7 @@
     eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:place,
     organizer:{'@type':'Organization',name:'The Mockingbird on Mill Road',url:'https://themockingbirdonmillroad.com/'},
     url:event.reservation_url||`${pageUrl}#event-${encodeURIComponent(event.id)}`};
-   if(event.description)item.description=event.description.slice(0,500);
+   if(event.description)item.description=event.description.replace(/\*\*/g,'').slice(0,500);
    if(event.image_url)item.image=[event.image_url];
    if(event.performer)item.performer={'@type':'PerformingGroup',name:event.performer};
    if(event.signup?.free)item.offers={'@type':'Offer',price:'0',priceCurrency:'USD',availability:event.signup.spots_left===0?'https://schema.org/SoldOut':'https://schema.org/InStock',url:item.url};
@@ -215,7 +225,7 @@
     wrap.appendChild(image);card.appendChild(wrap);
    }
    if(!preview&&event.description){
-    const description=node('p',event.description,'event-description');description.style.whiteSpace='pre-wrap';body.appendChild(description);
+    const description=node('p','', 'event-description');appendFormatted(description,event.description);description.style.whiteSpace='pre-wrap';body.appendChild(description);
     // Long descriptions start folded to a few lines so the list stays easy to scroll on a phone.
     if(event.description.length>240){
      description.className='event-description is-clamped';description.id=`event-description-${event.id}`;

@@ -183,7 +183,7 @@
 
   function enhancementSelections() {
     const items = [];
-    ['photoBooth', 'uplighting', 'partyAudio'].forEach((key) => {
+    ['photoBooth'].forEach((key) => {
       if ($(`[data-planner-enhancement="${key}"]`, builder)?.checked) items.push({ key, ...config.enhancements[key], amount: config.enhancements[key].price });
     });
     const liveHours = Number($('[data-live-hours]', builder)?.value) || 0;
@@ -287,8 +287,6 @@
     });
     if (!beverages.length && method === 'guest') beverageLines.push('Estimated hosted beverage cost: $0');
     const enhancementLines = enhancements.map((item) => `${item.label}${item.detail ? ` (${item.detail})` : ''}: ${money(item.amount)}`);
-    const playlist = $('[data-playlist-notes]', builder)?.value.trim();
-    if (playlist) enhancementLines.push(`Playlist notes: ${playlist}`);
     if ($('[data-planner-enhancement="outsideMusician"]', builder)?.checked) {
       enhancementLines.push(`Preferred musician/group: ${$('[data-musician-name]', builder)?.value || 'Not provided'}`);
       enhancementLines.push(`Musician contact: ${$('[data-musician-contact]', builder)?.value || 'Not provided'}`);
@@ -325,8 +323,6 @@
     syncing = true;
     const mapping = {
       'Photo Booth': $('[data-planner-enhancement="photoBooth"]', builder)?.checked,
-      'Uplighting': $('[data-planner-enhancement="uplighting"]', builder)?.checked,
-      'Indoor and outdoor audio': $('[data-planner-enhancement="partyAudio"]', builder)?.checked,
       'Live music': Number($('[data-live-hours]', builder)?.value) > 0 || $('[data-planner-enhancement="outsideMusician"]', builder)?.checked,
       'Wine & Canvas activity': $('[data-canvas-experience]', builder)?.value !== 'none',
       'Custom event enhancement': $('[data-planner-enhancement="custom"]', builder)?.checked
@@ -366,8 +362,6 @@
     syncing = true;
     const map = {
       'Photo Booth': () => { $('[data-planner-enhancement="photoBooth"]', builder).checked = input.checked; },
-      'Uplighting': () => { $('[data-planner-enhancement="uplighting"]', builder).checked = input.checked; },
-      'Indoor and outdoor audio': () => { $('[data-planner-enhancement="partyAudio"]', builder).checked = input.checked; },
       'Live music': () => { $('[data-live-hours]', builder).value = input.checked ? '1' : '0'; },
       'Wine & Canvas activity': () => { $('[data-canvas-experience]', builder).value = input.checked ? 'help' : 'none'; },
       'Custom event enhancement': () => { $('[data-planner-enhancement="custom"]', builder).checked = input.checked; }

@@ -1,116 +1,12 @@
 <!doctype html>
-<html lang="en" data-base="..">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Donate a Raffle Item | Mockingbird Jam</title>
-  <meta name="description" content="Raffle item donation form for Mockingbird Jam 2026. Donate an item or experience to support ALS fundraising.">
-  <link rel="canonical" href="https://themockingbirdonmillroad.com/donate-item/">
-  <meta property="og:url" content="https://themockingbirdonmillroad.com/donate-item/">
   <meta name="robots" content="noindex">
-  <meta property="og:title" content="Donate a Raffle Item | Mockingbird Jam">
-  <meta property="og:description" content="Contribute an item, package, or experience to the Mockingbird Jam basket raffles.">
-  <meta property="og:image" content="https://themockingbirdonmillroad.com/assets/brand/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <script src="../js/base.js"></script>
-  <link rel="icon" type="image/svg+xml" data-favicon="svg">
-  <link rel="alternate icon" data-favicon="ico">
-  <link rel="apple-touch-icon" data-favicon="apple">
-  <script>
-    (function() {
-      if (!window.withBase) return;
-      const svg = document.querySelector('link[data-favicon="svg"]');
-      const ico = document.querySelector('link[data-favicon="ico"]');
-      const apple = document.querySelector('link[data-favicon="apple"]');
-      if (svg) svg.href = withBase('/assets/images/favicon.svg');
-      if (ico) ico.href = withBase('/assets/images/favicon.png');
-      if (apple) apple.href = withBase('/assets/images/favicon.png');
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,50&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/styles.css?v=8">
-  <link rel="stylesheet" href="../css/brand.css">
+  <meta http-equiv="refresh" content="0; url=/events/">
+  <link rel="canonical" href="https://themockingbirdonmillroad.com/events/">
+  <title>Events | The Mockingbird on Mill Road</title>
 </head>
-<body>
-  <a class="sr-only" href="#main">Skip to main content</a>
-  <header id="site-header"></header>
-  <div class="announcement" role="status"></div>
-
-  <main id="main" class="section">
-    <div class="container grid-2">
-      <div class="info-block">
-        <p class="kicker">Mockingbird Jam</p>
-        <h1>Donate a Raffle Item</h1>
-        <p>We're gathering donated baskets, packages, local experiences, gift cards, and community gifts for the Mockingbird Jam basket raffles.</p>
-        <p class="note">Raffle donations are drawn in-person on event day. All proceeds support ALS-TDI and local families affected by ALS.</p>
-        <ul class="table-list">
-          <li>Gift cards, baskets, experiences, services, and local goods are all welcome</li>
-          <li>Donations help fund ALS research and support ALS families</li>
-          <li>We’ll follow up to confirm delivery, restrictions, and display details</li>
-        </ul>
-        <div class="inline-links" style="margin-top:12px;">
-          <a class="btn btn-secondary btn-small" href="../jam/">Back to Jam</a>
-        </div>
-      </div>
-      <div id="item-donation-form-wrap"></div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="meta">
-        <p class="note" data-fill="tagline">The Mockingbird is a country wine café and music venue on Mill Road, made for finding your next favorite.</p>
-        <strong data-fill="name">Mockingbird</strong>
-        <div data-fill="address">4408 N. Elliston-Trowbridge Road</div>
-        <div data-fill="city">Graytown, Ohio 43432</div>
-        <div class="note" data-fill="hours">Hours</div>
-        <div><a data-fill="phone-link">419-504-4900</a></div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/main.js?v=6"></script>
-  <script>
-    (async function() {
-      const auction = await Mockingbird.fetchJSON('auction.json', { event: {} });
-      const action = auction.event?.item_donation_form_action || 'https://formspree.io/f/xbddjoek';
-      const container = document.getElementById('item-donation-form-wrap');
-      container.innerHTML = `
-        <form action="${action}" method="POST" data-formspree data-success-message="Thanks. We received your raffle donation form and will follow up soon." data-error-message="Something went wrong. Please try again.">
-          <p class="kicker">Raffle Donation</p>
-          <h2>Tell us about the raffle item</h2>
-          <label for="donor-name">Donor or business name</label>
-          <input id="donor-name" name="donor_business_name" required>
-          <label for="donor-contact-name">Contact name</label>
-          <input id="donor-contact-name" name="contact_name" autocomplete="name" required>
-          <label for="donor-email">Email</label>
-          <input id="donor-email" name="email" type="email" autocomplete="email" required>
-          <label for="donor-phone">Phone</label>
-          <input id="donor-phone" name="phone" type="tel" autocomplete="tel" required>
-          <label for="item-title">Item or experience title</label>
-          <input id="item-title" name="item_title" required>
-          <label for="item-description">Description</label>
-          <textarea id="item-description" name="description" required placeholder="Describe the item, package, or experience."></textarea>
-          <label for="estimated-value">Estimated value</label>
-          <input id="estimated-value" name="estimated_value" required placeholder="$150">
-          <label for="restrictions">Restrictions or expiration</label>
-          <input id="restrictions" name="restrictions_expiration" placeholder="Optional">
-          <label for="delivery-method">Delivery method</label>
-          <input id="delivery-method" name="delivery_method" placeholder="Pickup, drop-off, mailed certificate, etc.">
-          <label for="donation-notes">Notes</label>
-          <textarea id="donation-notes" name="notes" placeholder="Optional"></textarea>
-          <input type="hidden" name="source" value="mockingbird_jam_item_donation">
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Submit raffle donation</button>
-          </div>
-          <p class="form-status" role="status" aria-live="polite" aria-atomic="true" style="display:none;"></p>
-        </form>
-      `;
-      Mockingbird.initFormspreeForm(container.querySelector('form'));
-    })();
-  </script>
-</body>
+<body><p>This page is no longer available. See <a href="/events/">upcoming events at The Mockingbird</a>.</p></body>
 </html>
