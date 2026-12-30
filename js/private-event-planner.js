@@ -123,7 +123,6 @@
 
   function customPricingItems(method) {
     const items = [];
-    if (soloHours()) items.push(soloLabel() + ' — price on request, excluded from total');
     if (method === 'unsure') items.push('Beverage planning assistance — To be determined');
     if (method === 'hosted' || method === 'combination') {
       const labels = {
@@ -196,6 +195,7 @@
       if ($(`[data-planner-enhancement="${key}"]`, builder)?.checked) items.push({ key, ...config.enhancements[key], amount: config.enhancements[key].price });
     });
     const liveHours = Number($('[data-live-hours]', builder)?.value) || 0;
+    if (soloHours()) items.push({ key: 'liveMusic', label: soloLabel(), amount: soloHours() * 75 });
     if (liveHours > 0) items.push({ key: 'liveMusic', label: config.enhancements.liveMusicHourly.label, amount: liveHours * config.enhancements.liveMusicHourly.price, detail: `${liveHours} hour${liveHours === 1 ? '' : 's'}` });
     const canvasType = $('[data-canvas-experience]', builder)?.value || 'none';
     const painters = Number($('[data-canvas-painters]', builder)?.value) || 0;
@@ -304,7 +304,6 @@
     }
     const customEnhancement = $('[data-custom-enhancement-notes]', builder)?.value.trim();
     if (customEnhancement) enhancementLines.push(`Custom enhancement request: ${customEnhancement}`);
-    if (soloHours()) enhancementLines.push(soloLabel() + ' — quote requested');
     if (!enhancementLines.length) enhancementLines.push('None selected');
     const e = state.estimate;
     const estimateLines = [
