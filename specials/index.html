@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://krgvotkqeguvfiowammp.supabase.co" crossorigin>
-  <script src="../js/public-specials.js" defer onload="window.weeklySpecialsReady = window.MockingbirdPublicSpecials.load(path => path)"></script>
+  <script src="../js/public-specials.js" defer></script>
   <title>Weekly Specials in Graytown, OH | The Mockingbird</title>
   <meta name="description" content="This week’s food and drink specials at The Mockingbird on Mill Road, a country wine café in Graytown, Ohio.">
   <link rel="canonical" href="https://themockingbirdonmillroad.com/specials/">
@@ -27,7 +27,7 @@
       if (svg) svg.href = withBase('/assets/images/favicon.svg');
       if (ico) ico.href = withBase('/assets/images/favicon.png');
       if (apple) apple.href = withBase('/assets/images/favicon.png');
-    });
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", async function() {
-      const specials = (await window.weeklySpecialsReady) ?? await Mockingbird.fetchJSON('specials.json', { items: [] });
+      const specials = await Mockingbird.fetchJSON('specials.json', { items: [] });
       Mockingbird.renderSpecials(specials);
       const weekEl = document.getElementById('specials-week');
       if (weekEl) {
@@ -161,7 +161,7 @@
           weekEl.textContent = `Week of ${week.toLocaleDateString()}`;
         }
       }
-    })();
+    });
   </script>
 </body>
 </html>
