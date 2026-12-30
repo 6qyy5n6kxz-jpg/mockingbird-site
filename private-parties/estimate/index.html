@@ -182,13 +182,7 @@
 
             <!-- Live Music section: Select + musician checkbox -->
             <div class="enhancement-section enhancement-section--live-music">
-              <label for="planner-live-hours"><strong>Live Music by A Change of Plans</strong><small>Add acoustic guitar, piano, and vocals from The Mockingbird's house band.</small></label>
-              <select id="planner-live-hours" data-live-hours>
-                <option value="0">Not selected</option>
-                <option value="1">1 hour — $100</option>
-                <option value="2">2 hours — $200</option>
-                <option value="3">3 hours — $300</option>
-              </select>
+              <label for="planner-live-hours"><strong>Live music</strong><small>Choose Devin Frank Live for solo piano or acoustic guitar and vocals, or A Change of Plans for the duo. Subject to availability. Solo pricing is quoted separately and excluded from the total.</small></label><select id="planner-live-hours" data-live-hours><option value="0">No live music selected</option><optgroup label="Devin Frank Live (solo)"><option value="solo-1">Solo · 1 hour — price on request</option><option value="solo-2">Solo · 2 hours — price on request</option><option value="solo-3">Solo · 3 hours — price on request</option></optgroup><optgroup label="A Change of Plans (duo)"><option value="1">Duo · 1 hour — $100</option><option value="2">Duo · 2 hours — $200</option><option value="3">Duo · 3 hours — $300</option></optgroup></select>
 
               <label class="event-option-card" style="margin-top: 12px;">
                 <input type="checkbox" data-planner-enhancement="outsideMusician">
@@ -336,7 +330,8 @@
                   <label><input type="checkbox" data-enhancement-option value="Wine &amp; Canvas activity"> Wine &amp; Canvas activity</label>
                   <label><input type="checkbox" data-enhancement-option value="Custom event enhancement"> Custom event enhancement</label>
                   <label><input type="checkbox" data-enhancement-option value="Not sure yet"> Not sure yet</label>
-                </div>
+                </div><label for="request-music">Live music act and duration</label><select id="request-music" style="width:100%;max-width:100%"><option value="0">No live music selected</option><optgroup label="Devin Frank Live (solo)"><option value="solo-1">Solo · 1 hour — price on request</option><option value="solo-2">Solo · 2 hours — price on request</option><option value="solo-3">Solo · 3 hours — price on request</option></optgroup><optgroup label="A Change of Plans (duo)"><option value="1">Duo · 1 hour — <label><input type="checkbox" data-enhancement-option value="Not sure yet"> Not sure yet</label>
+                </div>00</option><option value="2">Duo · 2 hours — $200</option><option value="3">Duo · 3 hours — $300</option></optgroup></select>
               </fieldset>
 
               <fieldset class="pp-form-section">
@@ -440,7 +435,7 @@
   <script src="../../js/public-drinks.js?v=2"></script>
   <script src="../../js/main.js?v=20261229a"></script>
   <script src="../../js/private-availability.js?v=3"></script>
-  <script src="../../js/private-event-planner.js?v=20261229a"></script>
-  <script src="../../js/private-parties.js?v=3"></script>
+  <script src="../../js/private-event-planner.js?v=20261229solo"></script>
+  <script src="../../js/private-parties.js?v=20261229solo"></script>
 </body>
 </html>

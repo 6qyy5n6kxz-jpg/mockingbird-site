@@ -96,6 +96,8 @@
     add('Menu', plan.menuLabel ? `${plan.menuLabel}${plan.itemCount ? ` · ${plan.itemCount} item${plan.itemCount === 1 ? '' : 's'}` : ''}` : '');
     add('Drinks', plan.beverageMethod);
     add('Extras', selectedEnhancements().join(', '));
+    const musicChoice = document.getElementById('request-music');
+    if (musicChoice && musicChoice.value !== '0') add('Music', (musicChoice.value.startsWith('solo-') ? 'Devin Frank Live' : 'A Change of Plans') + ' · ' + musicChoice.selectedOptions[0].textContent);
     add('Space', valueOf('#party-space') !== 'Flexible / not sure yet' ? valueOf('#party-space') : '');
     if (Number.isFinite(plan.total)) add('Estimated total', `${money(plan.total)} (preliminary)`);
     return items;

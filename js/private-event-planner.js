@@ -9,6 +9,14 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const music = $('[data-live-hours]', builder);
+  const requestMusic = $('#request-music', form);
+  const soloHours = () => music.value.startsWith('solo-') ? Number(music.value.slice(5)) : 0;
+  const soloLabel = () => 'Devin Frank Live (solo, ' + soloHours() + (soloHours() === 1 ? ' hour)' : ' hours)');
+  requestMusic?.addEventListener('change', () => {
+    music.value = requestMusic.value;
+    updatePlan();
+  });
   const summaryField = $('#party-menu-summary');
   const estimateRegion = $('[data-event-estimate]', builder);
   const totalOutput = $('[data-current-estimated-total]', builder);
@@ -115,6 +123,7 @@
 
   function customPricingItems(method) {
     const items = [];
+    if (soloHours()) items.push(soloLabel() + ' — price on request, excluded from total');
     if (method === 'unsure') items.push('Beverage planning assistance — To be determined');
     if (method === 'hosted' || method === 'combination') {
       const labels = {
@@ -295,6 +304,7 @@
     }
     const customEnhancement = $('[data-custom-enhancement-notes]', builder)?.value.trim();
     if (customEnhancement) enhancementLines.push(`Custom enhancement request: ${customEnhancement}`);
+    if (soloHours()) enhancementLines.push(soloLabel() + ' — quote requested');
     if (!enhancementLines.length) enhancementLines.push('None selected');
     const e = state.estimate;
     const estimateLines = [
@@ -323,7 +333,7 @@
     syncing = true;
     const mapping = {
       'Photo Booth': $('[data-planner-enhancement="photoBooth"]', builder)?.checked,
-      'Live music': Number($('[data-live-hours]', builder)?.value) > 0 || $('[data-planner-enhancement="outsideMusician"]', builder)?.checked,
+      'Live music': music.value !== '0' || $('[data-planner-enhancement="outsideMusician"]', builder)?.checked,
       'Wine & Canvas activity': $('[data-canvas-experience]', builder)?.value !== 'none',
       'Custom event enhancement': $('[data-planner-enhancement="custom"]', builder)?.checked
     };
@@ -334,6 +344,7 @@
   }
 
   function updatePlan() {
+    if (requestMusic) requestMusic.value = music.value;
     updateConditionalFields();
     const method = selectedMethod();
     const beverages = knownBeverageSelections(method);
@@ -362,7 +373,7 @@
     syncing = true;
     const map = {
       'Photo Booth': () => { $('[data-planner-enhancement="photoBooth"]', builder).checked = input.checked; },
-      'Live music': () => { $('[data-live-hours]', builder).value = input.checked ? '1' : '0'; },
+      'Live music': () => { $('[data-live-hours]', builder).value = input.checked ? (music.value !== '0' ? music.value : '1') : '0'; },
       'Wine & Canvas activity': () => { $('[data-canvas-experience]', builder).value = input.checked ? 'help' : 'none'; },
       'Custom event enhancement': () => { $('[data-planner-enhancement="custom"]', builder).checked = input.checked; }
     };
