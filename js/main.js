@@ -1266,7 +1266,7 @@ if (field.id === 'quantity' && (!optsList || !optsList.length)) {
       const section = document.createElement('section');
       section.className = 'menu-category fade-in';
       section.id = menuSectionId(cat.name);
-      section.innerHTML = `<div class="inline-links"><span class="kicker">${cat.name}</span>${cat.description ? `<span class="note">${cat.description}</span>` : ''}</div>`;
+      section.innerHTML = `<div class="inline-links"><h2 class="kicker">${cat.name}</h2>${cat.description ? `<span class="note">${cat.description}</span>` : ''}</div>`;
       const list = document.createElement('div');
       cat.items?.forEach((item) => {
         totalItems += 1;
@@ -1279,11 +1279,11 @@ if (field.id === 'quantity' && (!optsList || !optsList.length)) {
           ? `<div class="inline-links">${item.tags.map((t) => `<span class="badge">${t}</span>`).join('')}</div>`
           : '';
         const right = priceText ? `<span class="price note">${priceText}</span>` : '';
-        row.innerHTML = `<div><h4>${item.name}</h4><p>${item.description || ''}</p>${tags}</div>${right ? `<div>${right}</div>` : ''}`;
+        row.innerHTML = `<div><h3>${item.name}</h3><p>${item.description || ''}</p>${tags}</div>${right ? `<div>${right}</div>` : ''}`;
         const specialLabel = item.specialLabel || (specialPlaceholders.has(item.name) ? item.name : null);
         if (specialLabel) {
           row.setAttribute('data-special-label', specialLabel);
-          const nameEl = row.querySelector('h4');
+          const nameEl = row.querySelector('h3');
           const descEl = row.querySelector('p');
           if (nameEl && !item.suppressSpecialName) nameEl.setAttribute('data-special-name', 'true');
           if (descEl && !item.suppressSpecialDescription) descEl.setAttribute('data-special-description', 'true');
@@ -3463,7 +3463,7 @@ const paymentEnabled =
         image.src = item.thumb ? withBase(item.thumb) : item.src;
         image.decoding = 'async';
         image.alt = item.alt;
-        image.loading = 'lazy';
+        image.loading = item === galleryItems[0] ? 'eager' : 'lazy';
         image.width = item.width || 1200;
         image.height = item.height || 800;
         button.appendChild(image);
@@ -4396,7 +4396,7 @@ const paymentEnabled =
     }
     const data = {
       '@context': 'https://schema.org',
-      '@type': ['WineBar', 'EventVenue'],
+      '@type': ['BarOrPub', 'EventVenue'], '@id': 'https://themockingbirdonmillroad.com/#business',
       name: site.name,
       description: site.description,
       telephone: site.phone,
@@ -4408,7 +4408,7 @@ const paymentEnabled =
         postalCode: site.address?.zip,
         addressCountry: site.address?.country
       },
-      url: window.location.href.split('#')[0],
+      url: 'https://themockingbirdonmillroad.com/',
       image: 'https://themockingbirdonmillroad.com/assets/brand/og.jpg',
       servesCuisine: 'Seasonal',
       priceRange: '$$',

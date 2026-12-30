@@ -101,7 +101,7 @@
     const method = selectedMethod();
     const hosted = method === 'hosted' || method === 'combination';
     setReveal(hostedOptions, hosted);
-    $$('[name="beverage-method"]', builder).forEach((radio) => radio.setAttribute('aria-expanded', radio.checked && hosted ? 'true' : 'false'));
+
     methodNote.textContent = method === 'guest'
       ? 'Guests order and pay for their own beverages during the event. Estimated hosted beverage cost: $0.'
       : method === 'unsure'
@@ -229,7 +229,7 @@
       estimateRegion.appendChild(prompt);
     }
     const venue = document.createElement('section');
-    venue.innerHTML = '<h4>Venue</h4>';
+    venue.innerHTML = '<h3>Venue</h3>';
     appendRows(venue, [['Venue rental', money(estimate.venueRental)]]);
     const depositNote = document.createElement('p');
     depositNote.className = 'note';
@@ -237,27 +237,27 @@
     venue.appendChild(depositNote);
     estimateRegion.appendChild(venue);
     const fb = document.createElement('section');
-    fb.innerHTML = '<h4>Food & Beverages</h4>';
+    fb.innerHTML = '<h3>Food & Beverages</h3>';
     const taxPct = Math.round(config.taxRate * 100);
     const svcPct = Math.round(config.serviceChargeRate * 100);
     appendRows(fb, [['Food subtotal', money(estimate.foodSubtotal)], ['Hosted beverage subtotal', money(estimate.hostedBeverageSubtotal)], ['Food and beverage subtotal', money(estimate.foodAndBeverageSubtotal)], [`Tax (${taxPct}%)`, money(estimate.taxAmount)], [`Food-and-beverage service charge (${svcPct}%)`, money(estimate.serviceChargeAmount)]]);
     estimateRegion.appendChild(fb);
     if (enhancements.length) {
       const section = document.createElement('section');
-      section.innerHTML = '<h4>Event Enhancements</h4>';
+      section.innerHTML = '<h3>Event Enhancements</h3>';
       appendRows(section, enhancements.map((item) => [item.detail ? `${item.label} (${item.detail})` : item.label, money(item.amount)]));
       estimateRegion.appendChild(section);
     }
     if (customItems.length) {
       const section = document.createElement('section');
-      section.innerHTML = '<h4>Additional selections requiring final pricing</h4>';
+      section.innerHTML = '<h3>Additional selections requiring final pricing</h3>';
       const ul = document.createElement('ul');
       customItems.forEach((item) => { const li = document.createElement('li'); li.textContent = item; ul.appendChild(li); });
       section.appendChild(ul);
       estimateRegion.appendChild(section);
     }
     const totals = document.createElement('section');
-    totals.innerHTML = '<h4>Planning Total</h4>';
+    totals.innerHTML = '<h3>Planning Total</h3>';
     appendRows(totals, [['Estimated event total', money(estimate.estimatedTotal), true], ['Due now to hold your date (deposit)', money(estimate.reservationDeposit)], ['Due before the event', money(estimate.remainingAfterDeposit), true]]);
     estimateRegion.appendChild(totals);
     const shown = hasGuests() ? money(estimate.estimatedTotal) : '—';
