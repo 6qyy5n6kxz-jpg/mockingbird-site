@@ -16,9 +16,11 @@ jobs:
       - run: node --test tests/flavor-guide.test.cjs
       - run: node --test tests/site-seo.test.cjs
       - run: node --test tests/newsletter-signup.test.cjs
+      - run: node --test tests/paint-nights.test.cjs
       - run: node --check js/main.js
       - run: node --check js/public-events.js
       - run: node --check js/public-specials.js
       - run: node --check js/public-drinks.js
       - run: node --check js/drinks-search.js
       - run: node --check js/public-pickup.js
+      - run: node --check js/paint-nights.js

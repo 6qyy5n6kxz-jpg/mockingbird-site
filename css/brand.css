@@ -387,3 +387,15 @@ nav a[aria-current="page"] { color: var(--green); font-weight: 600; }
 #menu-container h2.kicker{margin:0}
 #specials-list{min-height:clamp(20rem,calc(100svh - 15rem),42rem);align-content:start}
 #specials-week{min-height:1.6em}
+
+/* ---------- Paint nights (flyer page) ---------- */
+.paint-nights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px; margin-top: 28px; }
+.paint-nights > .note { grid-column: 1 / -1; }
+.paint-night { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.paint-night img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--green-soft); }
+.paint-night-body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 18px; }
+.paint-night-body h2 { font-size: 22px; margin: 0; }
+.paint-night-body p { margin: 0; }
+.paint-night-date { font-weight: 700; color: var(--green); }
+.paint-night-action { margin-top: auto; padding-top: 12px; }
+.paint-night-action .btn { width: 100%; min-height: 44px; text-align: center; }
