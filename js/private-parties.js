@@ -16,6 +16,16 @@
   let formStarted = false;
   let submittedSummaryText = '';
 
+  const attribution = window.mbPrivateReferral || {site:'Mockingbird (direct or unknown)'};
+  for (const [name, value] of [['Referral website', attribution.site], ['Referral placement', attribution.placement], ['Referral campaign', attribution.campaign]]) {
+    if (!value) continue;
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = name;
+    field.value = value;
+    form.appendChild(field);
+  }
+
   function crmSubmissionId() {
     const field = $('#party-crm-submission-id');
     if (!field) return '';
@@ -39,6 +49,9 @@
         result[key] = normalized;
       }
     });
+    // The deployed CRM normalizer copies this field into internal opportunity notes.
+    const marker = '[Referral website: ' + attribution.site + ']';
+    result['Questions or notes'] = [result['Questions or notes'], marker].filter(Boolean).join('\n');
     return result;
   }
 
